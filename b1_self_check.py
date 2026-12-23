@@ -3,7 +3,7 @@
 import numpy as np
 
 from b1_numpy import (
-    BatchNorm1d, Dropout, FullyConnected, ReLU, TrafficSignMLP,
+    BatchNorm1d, Conv2d, Dropout, FullyConnected, MaxPool2d, ReLU, TrafficSignMLP,
     softmax_with_cross_entropy, zero_grad,
 )
 
@@ -57,6 +57,13 @@ def main():
     mask = np.array([[1, 0, 1], [0, 1, 1], [1, 1, 0], [1, 0, 1]], dtype=bool)
     checks.update({f"dropout_{k}": v for k, v in check_layer(Dropout(0.25, rng), x, rng, mask).items()})
     checks.update({f"batchnorm_{k}": v for k, v in check_layer(BatchNorm1d(3), x, rng).items()})
+    image = rng.normal(size=(2, 2, 4, 4))
+    checks.update({
+        f"conv_{k}": v for k, v in check_layer(Conv2d(2, 3, 3, rng, padding=1), image, rng).items()
+    })
+    checks.update({
+        f"maxpool_{k}": v for k, v in check_layer(MaxPool2d(2), image, rng).items()
+    })
 
     model = TrafficSignMLP(3, 2, 3, rng, dropout=0.25)
     target = np.array([0, 1, 2, 1])
