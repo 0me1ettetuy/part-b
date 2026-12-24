@@ -1,0 +1,11 @@
+date,part,change,hyperparameters,validation_accuracy,seconds
+2026-12-23T22:48:53,B1,32-image overfit,seed=2847; H=170; epochs=3; batch=32; lr=0.01; dropout=0,not applicable,0.06645038299998873
+2026-12-23T22:56:16,B1,random split,seed=2847; H=170; epochs=50; batch=256; lr=0.001; dropout=0.2; l2=1e-5,0.9791666666666666,223.72868487600002
+2026-12-23T22:56:16,B1,track split,seed=2847; H=170; epochs=50; batch=256; lr=0.001; dropout=0.2; l2=1e-5,0.8340823970037453,218.82991984199998
+2026-12-23T23:33:27,B2,CNN with dropout and class-balanced sampling,seed=2847; H=170; epochs=30; batch=64; lr=0.002; l2=1e-5; dropout=0.3,0.8355805243445693,2201.243877556
+2026-12-23T23:54:38,B3,baseline,seed=2847; epochs=60; batch=128; lr=0.001; optimizer=AdamW; weight_decay=0.0001; best_epoch=42,0.9779026217228465,1257.8844099400003
+2026-12-24T00:14:46,B3,class-weighted,seed=2847; epochs=60; batch=128; lr=0.001; optimizer=AdamW; weight_decay=0.0001; best_epoch=38,0.9784644194756554,1208.2209380229997
+2026-12-24T00:15:00,B4,width 8,seed=2847; epochs=100; batch=128; lr=0.01,not applicable,1.1843996520001383
+2026-12-24T00:15:02,B4,width 32,seed=2847; epochs=100; batch=128; lr=0.01,not applicable,1.8303068740005983
+2026-12-24T00:15:07,B4,width 128,seed=2847; epochs=100; batch=128; lr=0.01,not applicable,5.10487965899938
+2026-12-24T00:15:10,B4,two layers of 16,seed=2847; epochs=100; batch=128; lr=0.01,not applicable,3.067481425000551
